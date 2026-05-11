@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UT Austin Tuition Savings Calculator (In-State vs. Out-of-State)</title>
+<meta name="description" content="Interactive calculator: model your UT Austin in-state vs. out-of-state tuition savings year by year. Includes 4% annual increase, college-specific differentials, and four-year totals.">
+<link rel="canonical" href="https://instateutaustin.com/tuition-calculator">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/favicon-96.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="geo.region" content="US-TX">
+<meta name="geo.placename" content="Austin, Texas">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UT Austin Tuition Savings Calculator">
+<meta property="og:description" content="Model your UT Austin in-state vs. out-of-state tuition savings year by year.">
+<meta property="og:url" content="https://instateutaustin.com/tuition-calculator">
+<meta property="og:image" content="https://instateutaustin.com/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/core.css">
+<style>
+  .calc-hero { background: var(--navy-dk); color: var(--paper); padding: 80px 0 56px; }
+  .calc-hero h1 { color: var(--paper); }
+  .calc-hero p { color: rgba(255,255,255,0.78); max-width: 60ch; }
+
+  .calc-shell {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(14,39,72,0.08);
+    margin-top: -40px;
+    overflow: hidden;
+    position: relative;
+    z-index: 5;
+  }
+  .calc-grid { display: grid; grid-template-columns: 360px 1fr; }
+  .calc-inputs { background: var(--cream); padding: 32px; border-right: 1px solid var(--border); }
+  .calc-output { padding: 32px; }
+  .calc-inputs h3 { margin-top: 0; font-size: 1rem; font-family: 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+  .calc-inputs label { display: block; font-size: .85rem; font-weight: 600; color: var(--navy); margin: 18px 0 6px; }
+  .calc-inputs select, .calc-inputs input {
+    width: 100%; padding: 10px 12px; font-family: inherit; font-size: 1rem;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--ink);
+  }
+  .calc-inputs select:focus, .calc-inputs input:focus { outline: 2px solid var(--gold); }
+
+  .big-number {
+    background: var(--paper); padding: 28px; border-radius: 8px; border-left: 4px solid var(--gold); margin-bottom: 24px;
+  }
+  .big-number .label { font-family: 'Inter', sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+  .big-number .num { font-family: 'Fraunces', serif; font-size: clamp(2.4rem, 5vw, 3.4rem); color: var(--gold); margin-top: 6px; line-height: 1; }
+  .big-number .sub { font-size: .92rem; color: var(--mid); margin-top: 10px; }
+
+  .ledger { width: 100%; border-collapse: collapse; margin-top: 12px; font-family: 'Inter', sans-serif; font-size: .95rem; }
+  .ledger th, .ledger td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
+  .ledger th:first-child, .ledger td:first-child { text-align: left; font-family: 'Inter', sans-serif; }
+  .ledger th { background: var(--cream); color: var(--navy); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .ledger tr.total { font-weight: 700; color: var(--navy); }
+  .ledger tr.total td { background: var(--paper); border-top: 2px solid var(--gold); }
+
+  .show-work {
+    background: #f4f8fc; border-left: 3px solid var(--navy);
+    padding: 18px 22px; border-radius: 0 4px 4px 0; margin-top: 28px; font-size: .92rem;
+  }
+  .show-work summary { font-weight: 600; cursor: pointer; color: var(--navy); }
+  .show-work p { margin: 10px 0 0; color: var(--mid); }
+
+  @media (max-width: 880px) {
+    .calc-grid { grid-template-columns: 1fr; }
+    .calc-inputs { border-right: 0; border-bottom: 1px solid var(--border); }
+  }
+
+  /* FAQ */
+  details.faq { border-bottom: 1px solid var(--border); padding: 18px 0; }
+  details.faq summary { cursor: pointer; list-style: none; font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--navy); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: '+'; color: var(--gold); font-family: 'Inter', sans-serif; font-size: 1.5rem; }
+  details.faq[open] summary::after { content: '–'; }
+  details.faq .a { padding-top: 12px; color: var(--mid); }
+</style>
+</head>
+<body>
+<script src="/js/nav.js"></script>
+<main>
+
+<header class="calc-hero">
+  <div class="narrow">
+    <p class="eyebrow" style="color: var(--gold-lt);">Run the numbers</p>
+    <h1>UT Austin Tuition Savings Calculator</h1>
+    <p>Model the four-year cost of UT Austin tuition for your student under both classifications. Plug in your enrollment year, major track, and credit load — get a year-by-year and four-year savings figure you can defend to your spouse.</p>
+  </div>
+</header>
+
+<section style="padding-top: 0;">
+  <div class="wrap" style="max-width: 1080px;">
+
+    <div class="calc-shell">
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <h3>Your inputs</h3>
+
+          <label for="startYear">First-year Fall enrollment</label>
+          <select id="startYear">
+            <option value="2026">Fall 2026</option>
+            <option value="2027" selected>Fall 2027</option>
+            <option value="2028">Fall 2028</option>
+            <option value="2029">Fall 2029</option>
+          </select>
+
+          <label for="college">College / track</label>
+          <select id="college">
+            <option value="base">Base undergraduate (Liberal Arts, etc.)</option>
+            <option value="natural">Natural Sciences</option>
+            <option value="engineering">Cockrell School of Engineering</option>
+            <option value="cs">Computer Science (CSDS)</option>
+            <option value="business">McCombs School of Business</option>
+            <option value="comm">Moody College of Communication</option>
+            <option value="education">College of Education</option>
+            <option value="finearts">College of Fine Arts</option>
+          </select>
+
+          <label for="credits">Credit load (avg / semester)</label>
+          <select id="credits">
+            <option value="15" selected>15 hours (on-track)</option>
+            <option value="12">12 hours (minimum full-time)</option>
+            <option value="18">18 hours (overload)</option>
+          </select>
+
+          <label for="years">Years to graduation</label>
+          <select id="years">
+            <option value="3">3 years (early grad)</option>
+            <option value="4" selected>4 years</option>
+            <option value="5">5 years</option>
+          </select>
+
+          <label for="firstYearInState">First year in-state? (some petition immediately)</label>
+          <select id="firstYearInState">
+            <option value="no" selected>No — out-of-state first year, in-state from year 2</option>
+            <option value="yes">Yes — in-state from year 1</option>
+            <option value="never">Never — out-of-state every year (baseline)</option>
+          </select>
+
+          <label for="increase">Annual tuition increase (%)</label>
+          <input id="increase" type="number" value="4" min="0" max="15" step="0.5">
+        </div>
+
+        <div class="calc-output">
+          <div class="big-number">
+            <div class="label">Total Savings (Out-of-State vs. Modeled)</div>
+            <div class="num" id="totalSavings">$99,660</div>
+            <div class="sub" id="savingsSub">Saved over 4 years by switching to in-state status in year 2.</div>
+          </div>
+
+          <table class="ledger" id="ledger">
+            <thead>
+              <tr><th>Year</th><th>Out-of-State</th><th>Your Plan</th><th>Saved</th></tr>
+            </thead>
+            <tbody><!-- filled by JS --></tbody>
+          </table>
+
+          <details class="show-work">
+            <summary>Show your work — the formula</summary>
+            <p>For each year <code>y</code> from 1 to <code>N</code>:</p>
+            <p><strong>Tuition (out-of-state, year y)</strong> = base_out_of_state × (1 + increase)<sup>y−1</sup></p>
+            <p><strong>Tuition (in-state, year y)</strong> = base_in_state × (1 + increase)<sup>y−1</sup></p>
+            <p><strong>Your plan, year y</strong> = out-of-state if year 1 (and "first-year in-state" is "no"), else in-state.</p>
+            <p>Savings = Σ (out-of-state − your plan) across all years.</p>
+            <p>Base tuition figures are UT Austin's published 2025–26 tuition and required fees for the selected college, adjusted by credit load. Engineering / McCombs / CS apply a college-specific differential. Numbers are rounded to the nearest dollar. Verify against UT's <a href="https://catalog.utexas.edu" rel="nofollow noopener" target="_blank">General Information Catalog</a> before relying.</p>
+          </details>
+
+          <div style="margin-top: 28px; padding: 22px; background: var(--cream); border-radius: 6px;">
+            <h3 style="margin: 0 0 6px; font-size: 1.05rem;">Get your scenario by email</h3>
+            <p style="margin: 0 0 14px; font-size: .92rem; color: var(--mid);">Send the calculation to yourself or your spouse. We'll also include a one-page summary of the steps needed to actually realize the savings.</p>
+            <form data-lead data-source="instateutaustin-calculator-email" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end;">
+              <label style="font-size: .8rem;">Name<input type="text" name="name" required style="width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:4px;"></label>
+              <label style="font-size: .8rem;">Email<input type="email" name="email" required style="width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:4px;"></label>
+              <button class="btn gold" type="submit">Send</button>
+              <input type="hidden" name="message" id="scenarioPayload">
+              <div class="form-msg" style="grid-column: 1 / -1; font-size: .82rem;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>What goes into the published tuition number</h2>
+    <p>UT Austin publishes annual "tuition and required fees" figures separately from optional fees, course-specific lab fees, books, and housing. When this calculator shows "out-of-state" or "in-state" tuition, it refers to the published tuition-and-required-fees figure for the relevant college at a 15-credit-hour course load — the same figure that appears on a student's billing statement before any optional add-ons.</p>
+    <p>The figures include:</p>
+    <ul>
+      <li>Statutory tuition (set by the Texas Legislature) — the residency-sensitive portion</li>
+      <li>Designated tuition (set by the UT Board of Regents) — generally the same for residents and non-residents within a given college</li>
+      <li>Required fees: Information Technology, Library, Medical Services, Recreational Sports, Student Services, Transportation, Union, and a small handful of others — generally the same regardless of residency status</li>
+      <li>For specific majors: college differentials (Engineering, McCombs, CSDS) — applied uniformly regardless of residency status</li>
+    </ul>
+    <p>The figures exclude:</p>
+    <ul>
+      <li>Housing and meal plans (a separate ~$15,000 a year if living on campus)</li>
+      <li>Books and supplies (~$1,200 a year, varies wildly by major)</li>
+      <li>Personal expenses, transportation, insurance (highly individual)</li>
+      <li>One-time fees: orientation, transcripts, lab breakage</li>
+    </ul>
+    <p>The residency classification only affects the statutory tuition portion. That is why the "savings" number from switching status — about $27,900 a year in 2025–26 — is the relevant figure even though the total cost of attendance is much higher. You are saving on the statutory-tuition line; the rest of the bill is the same either way.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow">
+    <h2>How realistic is a 4% annual increase?</h2>
+    <p>UT Austin tuition has increased at a compound rate of roughly 4% a year over the past decade, with some years higher (notably 2022–23 and 2023–24, in the 4.5–6% range) and some years flat. The Texas Legislature deregulated public-university tuition in 2003, after which Texas institutions have set their own rates subject to Board of Regents approval. UT's Board has generally tracked the system-wide rate.</p>
+    <p>For modeling, we default to 4% because it matches the long-run average. You can move the input up or down. At 6%, the four-year savings number gets larger (the gap compounds faster). At 0%, the savings number is simply four times the annual delta. The result is not enormously sensitive to the increase assumption within the plausible 2–6% range.</p>
+
+    <h2>Why the "first year in-state" option matters so much</h2>
+    <p>The default scenario assumes the student starts as a non-resident in year 1 and converts to a Texas resident in time for year 2 — this is the timeline most families actually achieve, because they decide to pursue residency after the admission notification arrives and the 12-month clock cannot finish before the first census date.</p>
+    <p>Families who start the clock <em>before</em> the application cycle — typically because they had already moved to Texas or already owned property — can sometimes qualify as residents in year 1. Switching the calculator to "first year in-state" adds roughly $28,000 of savings versus the default. Switching to "never" (the baseline non-resident-every-year case) shows the full sticker price of skipping the pathway entirely.</p>
+
+    <h2>What this calculator does not include</h2>
+    <ul>
+      <li><strong>Carrying costs of the property.</strong> Mortgage interest, property tax, insurance, HOA dues, and maintenance can run $20,000–$60,000+ a year depending on the property. Some of those costs are recovered through appreciation and rental income; some are not. See the <a href="/condos-near-ut">condos near UT</a> page for a property-level breakdown.</li>
+      <li><strong>Tax effects of the property.</strong> Mortgage interest and property tax deductions, depreciation on a Rule #4 rental, and the eventual capital-gain treatment of the sale all affect the net cost. Consult a CPA.</li>
+      <li><strong>Risk of denial.</strong> If the residency petition is denied, the student remains a non-resident and the savings do not materialize. The calculator assumes the pathway succeeds.</li>
+      <li><strong>Time value of money.</strong> A dollar saved in year 4 is worth less than a dollar saved in year 1. For most family decisions at this scale, ignoring the discount rate is fine; for institutional analysis, apply your own.</li>
+    </ul>
+    <p>A net-of-carrying-costs financial picture for the property pathway is on the <a href="/condos-near-ut">condos near UT</a> page, with realistic Austin-market numbers for the small-condo and duplex segments.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq">
+      <summary>Are these the official tuition numbers?</summary>
+      <div class="a">They are based on the 2025–26 published rates from UT Austin's Office of Student Financial Services. UT publishes a tuition matrix annually for each college and credit load. We picked the most representative number for each track. Your actual tuition bill may vary by a few hundred dollars depending on the precise courses you take.</div>
+    </details>
+
+    <details class="faq">
+      <summary>Why is the McCombs / Engineering / CS number higher?</summary>
+      <div class="a">Those colleges apply a per-semester "differential tuition" or "designated tuition" on top of the base figure to fund their programs. The differential is the same regardless of residency status. The savings from switching status are the same as in the base case — the absolute tuition figures just start from a higher floor.</div>
+    </details>
+
+    <details class="faq">
+      <summary>What if my student is in a five-year program?</summary>
+      <div class="a">Set "Years to graduation" to 5. The savings figure scales accordingly. Some programs (engineering double-majors, dual-degree options) naturally take five years; the residency math is more favorable for them, not less.</div>
+    </details>
+
+    <details class="faq">
+      <summary>What if my student studies abroad for a semester?</summary>
+      <div class="a">UT generally charges UT's residency-based tuition during semesters abroad on UT-administered programs. So a semester abroad does not break the savings (you remain a Texas resident, paying in-state UT tuition, minus your in-state portion charged by the abroad provider — varies by program). For independent third-party programs the analysis differs. Treat the calculator output as an upper bound.</div>
+    </details>
+
+    <details class="faq">
+      <summary>Should I pay for residency consulting on top of the property pathway?</summary>
+      <div class="a">For straightforward Rule #3 cases with clean facts, no. The residency office decides on documents; if the documents are correct and complete, the case wins. For complicated cases — divorce, prior denial, military, scholarship interaction, immigration — a Texas attorney or specialized residency consultant can be worth the fee. Generic "residency optimization" services that promise to engineer outcomes are not.</div>
+    </details>
+
+    <details class="faq">
+      <summary>What if tuition increases more than 4% next year?</summary>
+      <div class="a">Push the slider. The output recalculates. Note that the savings figure grows roughly proportional to the gap, so higher increases make the pathway <em>more</em> valuable, not less. The decision threshold (is this worth doing?) is essentially the same.</div>
+    </details>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow" style="text-align: center;">
+    <h2 style="margin-top: 0;">Ready to plan the property side?</h2>
+    <p style="font-size: 1.05rem; color: var(--mid); max-width: 56ch; margin: 0 auto 24px;">If the savings number above pencils for your family, the next decision is which property pathway to use and what to look for. The Rule #3 vs. Rule #4 comparison and the condo buyer's guide are the next two reads.</p>
+    <a href="/rule-3-vs-rule-4" class="btn">Rule #3 vs. Rule #4 →</a>
+    <a href="/condos-near-ut" class="btn ghost" style="margin-left: 8px;">Condos Near UT →</a>
+  </div>
+</section>
+
+</main>
+
+<script src="/js/footer.js"></script>
+<script src="/js/contact-form.js"></script>
+
+<!-- ───────── CALCULATOR LOGIC ───────── -->
+<script>
+(function () {
+  // 2025-26 published "tuition and required fees" per year at 15 hours, by college.
+  // Resident vs non-resident. Approximate; refresh on UT's annual tuition update.
+  const TUITION = {
+    base:        { in: 13600, out: 41500 },
+    natural:     { in: 13950, out: 42100 },
+    engineering: { in: 16400, out: 48200 },
+    cs:          { in: 17200, out: 50100 },
+    business:    { in: 16100, out: 47600 },
+    comm:        { in: 14250, out: 42500 },
+    education:   { in: 13600, out: 41500 },
+    finearts:    { in: 13900, out: 41900 }
+  };
+
+  // Credit-load multiplier vs the 15-hour baseline.
+  const CREDIT_MULT = { 12: 0.86, 15: 1.0, 18: 1.12 };
+
+  function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+  function compute() {
+    const startYear = parseInt(document.getElementById('startYear').value, 10);
+    const college = document.getElementById('college').value;
+    const credits = parseInt(document.getElementById('credits').value, 10);
+    const years = parseInt(document.getElementById('years').value, 10);
+    const firstYearInState = document.getElementById('firstYearInState').value;
+    const incPct = parseFloat(document.getElementById('increase').value || '4') / 100;
+
+    const baseIn = TUITION[college].in * CREDIT_MULT[credits];
+    const baseOut = TUITION[college].out * CREDIT_MULT[credits];
+
+    const rows = [];
+    let totalOut = 0, totalPlan = 0;
+    for (let y = 1; y <= years; y++) {
+      const factor = Math.pow(1 + incPct, y - 1);
+      const outYr = baseOut * factor;
+      const inYr = baseIn * factor;
+      let planYr;
+      if (firstYearInState === 'never') planYr = outYr;
+      else if (firstYearInState === 'yes') planYr = inYr;
+      else planYr = y === 1 ? outYr : inYr;
+
+      rows.push({ year: startYear + (y - 1), outYr, planYr, saved: outYr - planYr });
+      totalOut += outYr;
+      totalPlan += planYr;
+    }
+
+    const tbody = document.querySelector('#ledger tbody');
+    tbody.innerHTML = rows.map(r => `
+      <tr><td>${r.year}–${(r.year + 1).toString().slice(2)}</td><td>${fmt(r.outYr)}</td><td>${fmt(r.planYr)}</td><td style="color: var(--gold); font-weight: 600;">${fmt(r.saved)}</td></tr>
+    `).join('') + `
+      <tr class="total"><td>Total</td><td>${fmt(totalOut)}</td><td>${fmt(totalPlan)}</td><td>${fmt(totalOut - totalPlan)}</td></tr>
+    `;
+
+    const saved = totalOut - totalPlan;
+    document.getElementById('totalSavings').textContent = fmt(saved);
+    let subText;
+    if (firstYearInState === 'never') {
+      subText = 'You\'re not pursuing residency — this is the baseline cost.';
+    } else if (firstYearInState === 'yes') {
+      subText = `Saved over ${years} years by being in-state from year 1.`;
+    } else {
+      subText = `Saved over ${years} years by switching to in-state status in year 2.`;
+    }
+    document.getElementById('savingsSub').textContent = subText;
+
+    const payload = `UT Austin Tuition Plan — ${college} / ${credits}hr / start ${startYear}\n` +
+      rows.map(r => `Year ${r.year}: out-of-state ${fmt(r.outYr)}, your plan ${fmt(r.planYr)}, saved ${fmt(r.saved)}`).join('\n') +
+      `\nTotal saved: ${fmt(saved)}.`;
+    const ph = document.getElementById('scenarioPayload');
+    if (ph) ph.value = payload;
+  }
+
+  document.querySelectorAll('.calc-inputs select, .calc-inputs input').forEach(el => {
+    el.addEventListener('input', compute);
+    el.addEventListener('change', compute);
+  });
+  compute();
+})();
+</script>
+
+<!-- ───────── SCHEMA ───────── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "UT Austin Tuition Savings Calculator",
+  "url": "https://instateutaustin.com/tuition-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "description": "Model UT Austin in-state vs. out-of-state tuition savings year by year, including college-specific differentials.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "instateutaustin.com" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "UT Austin Tuition Savings Calculator",
+  "datePublished": "2026-05-11",
+  "dateModified": "2026-05-11",
+  "author": { "@type": "Organization", "name": "instateutaustin.com Editorial Team" },
+  "publisher": { "@type": "Organization", "name": "instateutaustin.com" },
+  "mainEntityOfPage": "https://instateutaustin.com/tuition-calculator"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://instateutaustin.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Tuition Calculator", "item": "https://instateutaustin.com/tuition-calculator" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Are these the official tuition numbers?","acceptedAnswer":{"@type":"Answer","text":"Based on UT Austin's 2025–26 published rates. UT publishes a tuition matrix annually for each college and credit load."}},
+    {"@type":"Question","name":"Why is the McCombs / Engineering / CS number higher?","acceptedAnswer":{"@type":"Answer","text":"Those colleges apply a per-semester differential or designated tuition on top of the base figure. The differential is the same regardless of residency status."}},
+    {"@type":"Question","name":"What if my student is in a five-year program?","acceptedAnswer":{"@type":"Answer","text":"Set Years to graduation to 5. The savings scale accordingly."}},
+    {"@type":"Question","name":"What if my student studies abroad for a semester?","acceptedAnswer":{"@type":"Answer","text":"UT generally charges UT's residency-based tuition during UT-administered programs. Treat the calculator output as an upper bound for third-party programs."}},
+    {"@type":"Question","name":"Should I pay for residency consulting on top of the property pathway?","acceptedAnswer":{"@type":"Answer","text":"For straightforward Rule #3 cases with clean facts, no. For complicated cases — divorce, prior denial, military, immigration — a Texas attorney or specialized residency consultant can be worth the fee."}},
+    {"@type":"Question","name":"What if tuition increases more than 4% next year?","acceptedAnswer":{"@type":"Answer","text":"Adjust the input. Higher increases make the pathway more valuable, not less."}}
+  ]
+}
+</script>
+</body>
+</html>

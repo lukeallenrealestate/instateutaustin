@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://instateutaustin.com/sitemap.xml

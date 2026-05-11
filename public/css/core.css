@@ -1,0 +1,162 @@
+/* instateutaustin.com — core styles
+ * Shared base only. Per-page <style> blocks handle component layout.
+ */
+
+:root {
+  --navy:      #0e2748;
+  --navy-dk:   #081729;
+  --gold:      #c79a4d;
+  --gold-lt:   #d8b27a;
+  --gold-pale: #f5ede0;
+  --paper:     #fbf8f1;
+  --cream:     #f3ecdc;
+  --ink:       #11161e;
+  --mid:       #4a5366;
+  --light:     #8d96a5;
+  --border:    #e3dccd;
+  --bg:        #ffffff;
+  --r:         4px;
+  --w:         1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 2.5rem; }
+h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); margin-top: 1.8rem; }
+
+p { margin-bottom: 1.1rem; color: var(--ink); }
+
+a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold-lt); text-underline-offset: 3px; transition: color .15s ease; }
+a:hover { color: var(--gold); }
+
+ul, ol { padding-left: 1.4rem; margin-bottom: 1.2rem; }
+li { margin-bottom: 0.4rem; }
+
+strong { font-weight: 700; color: var(--ink); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+code, .mono { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.92em; background: var(--cream); padding: 0.1em 0.4em; border-radius: 3px; }
+
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+/* Callout boxes — used on every content page */
+.callout {
+  border-left: 3px solid var(--gold);
+  background: var(--paper);
+  padding: 18px 22px;
+  margin: 1.6rem 0;
+  border-radius: 0 var(--r) var(--r) 0;
+}
+.callout.warn { border-left-color: #b54b3b; background: #fbf2ef; }
+.callout.rule { border-left-color: var(--navy); background: var(--cream); }
+.callout h4 { margin: 0 0 .4rem; font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: var(--r);
+  border: 0;
+  cursor: pointer;
+  transition: background .18s ease, transform .12s ease;
+}
+.btn:hover { background: var(--navy-dk); color: var(--gold-lt); transform: translateY(-1px); }
+.btn.gold { background: var(--gold); color: var(--navy-dk); }
+.btn.gold:hover { background: var(--gold-lt); }
+.btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+.btn.ghost:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+/* Forms */
+.lead-form { background: var(--cream); padding: 32px; border-radius: 6px; border: 1px solid var(--border); }
+.lead-form label { display: block; margin-bottom: 14px; font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+.lead-form input,
+.lead-form select,
+.lead-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--ink);
+}
+.lead-form input:focus,
+.lead-form select:focus,
+.lead-form textarea:focus { outline: none; border-color: var(--gold); }
+.lead-form textarea { min-height: 110px; resize: vertical; }
+.lead-form .form-msg { font-size: .9rem; margin-top: 12px; }
+.lead-form .form-msg.ok { color: #1f6b3a; }
+.lead-form .form-msg.err { color: #b54b3b; }
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .94rem; }
+.tbl th, .tbl td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl th { background: var(--cream); color: var(--navy); font-family: 'Inter', sans-serif; font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+
+/* Section helpers */
+section { padding: 64px 0; }
+section.alt { background: var(--paper); }
+section.dark { background: var(--navy-dk); color: var(--paper); }
+section.dark h1, section.dark h2, section.dark h3 { color: var(--paper); }
+section.dark a { color: var(--gold-lt); }
+
+/* Eyebrow */
+.eyebrow { font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); margin-bottom: 12px; }
+
+/* Save-money badge */
+.savings {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.savings small { font-family: 'Inter', sans-serif; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--mid); }
+
+/* Print stylesheet for checklist page */
+@media print {
+  nav, footer, .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+  a { color: black; text-decoration: none; }
+  section { padding: 12px 0; }
+}
+
+/* Mobile adjustments */
+@media (max-width: 720px) {
+  .wrap, .narrow { padding: 0 18px; }
+  section { padding: 48px 0; }
+  .lead-form { padding: 22px; }
+}
