@@ -1,4 +1,4 @@
-// instateutaustin.com — footer
+// instateutaustin.com, footer
 // Injected at end of body on every page.
 
 (function () {
@@ -42,7 +42,7 @@
     <div class="wrap">
       <div class="disclaimer">
         <strong style="color:#fbf8f1">Not affiliated with the University of Texas at Austin or the Texas Higher Education Coordinating Board.</strong>
-        Information presented here is educational. It is not legal or tax advice. Rules and tuition figures change — verify with the relevant authorities and consult a Texas-licensed attorney or CPA for personal cases.
+        Information presented here is educational. It is not legal or tax advice. Rules and tuition figures change, verify with the relevant authorities and consult a Texas-licensed attorney or CPA for personal cases.
       </div>
       <div class="cols">
         <div>
@@ -72,7 +72,7 @@
         </div>
       </div>
       <div class="legal">
-        <span>© ${year} instateutaustin.com — Educational use only.</span>
+        <span>© ${year} instateutaustin.com, Educational use only.</span>
         <span>Reviewed: 2026-05-11</span>
       </div>
     </div>

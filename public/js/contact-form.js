@@ -1,4 +1,4 @@
-// instateutaustin.com — shared form handler
+// instateutaustin.com, shared form handler
 // Any <form data-lead data-source="instateutaustin-XYZ"> on the site gets bound.
 // Submits to /api/contact on this server (which proxies to austintxhomes.co/api/contact).
 
@@ -35,7 +35,7 @@
         });
         if (r.ok) {
           msg.className = 'form-msg ok';
-          msg.textContent = 'Thanks — your message is on its way. You will hear back within one business day.';
+          msg.textContent = 'Thanks, your message is on its way. You will hear back within one business day.';
           form.reset();
           if (window.dataLayer) window.dataLayer.push({ event: 'lead_form_submit', source: data.source });
         } else {

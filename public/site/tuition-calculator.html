@@ -89,7 +89,7 @@
   <div class="narrow">
     <p class="eyebrow" style="color: var(--gold-lt);">Run the numbers</p>
     <h1>UT Austin Tuition Savings Calculator</h1>
-    <p>Model the four-year cost of UT Austin tuition for your student under both classifications. Plug in your enrollment year, major track, and credit load — get a year-by-year and four-year savings figure you can defend to your spouse.</p>
+    <p>Model the four-year cost of UT Austin tuition for your student under both classifications. Plug in your enrollment year, major track, and credit load, get a year-by-year and four-year savings figure you can defend to your spouse.</p>
   </div>
 </header>
 
@@ -137,9 +137,9 @@
 
           <label for="firstYearInState">First year in-state? (some petition immediately)</label>
           <select id="firstYearInState">
-            <option value="no" selected>No — out-of-state first year, in-state from year 2</option>
-            <option value="yes">Yes — in-state from year 1</option>
-            <option value="never">Never — out-of-state every year (baseline)</option>
+            <option value="no" selected>No, out-of-state first year, in-state from year 2</option>
+            <option value="yes">Yes, in-state from year 1</option>
+            <option value="never">Never, out-of-state every year (baseline)</option>
           </select>
 
           <label for="increase">Annual tuition increase (%)</label>
@@ -161,7 +161,7 @@
           </table>
 
           <details class="show-work">
-            <summary>Show your work — the formula</summary>
+            <summary>Show your work, the formula</summary>
             <p>For each year <code>y</code> from 1 to <code>N</code>:</p>
             <p><strong>Tuition (out-of-state, year y)</strong> = base_out_of_state × (1 + increase)<sup>y−1</sup></p>
             <p><strong>Tuition (in-state, year y)</strong> = base_in_state × (1 + increase)<sup>y−1</sup></p>
@@ -191,13 +191,13 @@
 <section>
   <div class="narrow">
     <h2>What goes into the published tuition number</h2>
-    <p>UT Austin publishes annual "tuition and required fees" figures separately from optional fees, course-specific lab fees, books, and housing. When this calculator shows "out-of-state" or "in-state" tuition, it refers to the published tuition-and-required-fees figure for the relevant college at a 15-credit-hour course load — the same figure that appears on a student's billing statement before any optional add-ons.</p>
+    <p>UT Austin publishes annual "tuition and required fees" figures separately from optional fees, course-specific lab fees, books, and housing. When this calculator shows "out-of-state" or "in-state" tuition, it refers to the published tuition-and-required-fees figure for the relevant college at a 15-credit-hour course load, the same figure that appears on a student's billing statement before any optional add-ons.</p>
     <p>The figures include:</p>
     <ul>
-      <li>Statutory tuition (set by the Texas Legislature) — the residency-sensitive portion</li>
-      <li>Designated tuition (set by the UT Board of Regents) — generally the same for residents and non-residents within a given college</li>
-      <li>Required fees: Information Technology, Library, Medical Services, Recreational Sports, Student Services, Transportation, Union, and a small handful of others — generally the same regardless of residency status</li>
-      <li>For specific majors: college differentials (Engineering, McCombs, CSDS) — applied uniformly regardless of residency status</li>
+      <li>Statutory tuition (set by the Texas Legislature), the residency-sensitive portion</li>
+      <li>Designated tuition (set by the UT Board of Regents), generally the same for residents and non-residents within a given college</li>
+      <li>Required fees: Information Technology, Library, Medical Services, Recreational Sports, Student Services, Transportation, Union, and a small handful of others, generally the same regardless of residency status</li>
+      <li>For specific majors: college differentials (Engineering, McCombs, CSDS), applied uniformly regardless of residency status</li>
     </ul>
     <p>The figures exclude:</p>
     <ul>
@@ -217,8 +217,8 @@
     <p>For modeling, we default to 4% because it matches the long-run average. You can move the input up or down. At 6%, the four-year savings number gets larger (the gap compounds faster). At 0%, the savings number is simply four times the annual delta. The result is not enormously sensitive to the increase assumption within the plausible 2–6% range.</p>
 
     <h2>Why the "first year in-state" option matters so much</h2>
-    <p>The default scenario assumes the student starts as a non-resident in year 1 and converts to a Texas resident in time for year 2 — this is the timeline most families actually achieve, because they decide to pursue residency after the admission notification arrives and the 12-month clock cannot finish before the first census date.</p>
-    <p>Families who start the clock <em>before</em> the application cycle — typically because they had already moved to Texas or already owned property — can sometimes qualify as residents in year 1. Switching the calculator to "first year in-state" adds roughly $28,000 of savings versus the default. Switching to "never" (the baseline non-resident-every-year case) shows the full sticker price of skipping the pathway entirely.</p>
+    <p>The default scenario assumes the student starts as a non-resident in year 1 and converts to a Texas resident in time for year 2, this is the timeline most families actually achieve, because they decide to pursue residency after the admission notification arrives and the 12-month clock cannot finish before the first census date.</p>
+    <p>Families who start the clock <em>before</em> the application cycle, typically because they had already moved to Texas or already owned property, can sometimes qualify as residents in year 1. Switching the calculator to "first year in-state" adds roughly $28,000 of savings versus the default. Switching to "never" (the baseline non-resident-every-year case) shows the full sticker price of skipping the pathway entirely.</p>
 
     <h2>What this calculator does not include</h2>
     <ul>
@@ -242,7 +242,7 @@
 
     <details class="faq">
       <summary>Why is the McCombs / Engineering / CS number higher?</summary>
-      <div class="a">Those colleges apply a per-semester "differential tuition" or "designated tuition" on top of the base figure to fund their programs. The differential is the same regardless of residency status. The savings from switching status are the same as in the base case — the absolute tuition figures just start from a higher floor.</div>
+      <div class="a">Those colleges apply a per-semester "differential tuition" or "designated tuition" on top of the base figure to fund their programs. The differential is the same regardless of residency status. The savings from switching status are the same as in the base case, the absolute tuition figures just start from a higher floor.</div>
     </details>
 
     <details class="faq">
@@ -252,12 +252,12 @@
 
     <details class="faq">
       <summary>What if my student studies abroad for a semester?</summary>
-      <div class="a">UT generally charges UT's residency-based tuition during semesters abroad on UT-administered programs. So a semester abroad does not break the savings (you remain a Texas resident, paying in-state UT tuition, minus your in-state portion charged by the abroad provider — varies by program). For independent third-party programs the analysis differs. Treat the calculator output as an upper bound.</div>
+      <div class="a">UT generally charges UT's residency-based tuition during semesters abroad on UT-administered programs. So a semester abroad does not break the savings (you remain a Texas resident, paying in-state UT tuition, minus your in-state portion charged by the abroad provider, varies by program). For independent third-party programs the analysis differs. Treat the calculator output as an upper bound.</div>
     </details>
 
     <details class="faq">
       <summary>Should I pay for residency consulting on top of the property pathway?</summary>
-      <div class="a">For straightforward Rule #3 cases with clean facts, no. The residency office decides on documents; if the documents are correct and complete, the case wins. For complicated cases — divorce, prior denial, military, scholarship interaction, immigration — a Texas attorney or specialized residency consultant can be worth the fee. Generic "residency optimization" services that promise to engineer outcomes are not.</div>
+      <div class="a">For straightforward Rule #3 cases with clean facts, no. The residency office decides on documents; if the documents are correct and complete, the case wins. For complicated cases, divorce, prior denial, military, scholarship interaction, immigration, a Texas attorney or specialized residency consultant can be worth the fee. Generic "residency optimization" services that promise to engineer outcomes are not.</div>
     </details>
 
     <details class="faq">
@@ -344,7 +344,7 @@
     document.getElementById('totalSavings').textContent = fmt(saved);
     let subText;
     if (firstYearInState === 'never') {
-      subText = 'You\'re not pursuing residency — this is the baseline cost.';
+      subText = 'You\'re not pursuing residency, this is the baseline cost.';
     } else if (firstYearInState === 'yes') {
       subText = `Saved over ${years} years by being in-state from year 1.`;
     } else {
@@ -352,7 +352,7 @@
     }
     document.getElementById('savingsSub').textContent = subText;
 
-    const payload = `UT Austin Tuition Plan — ${college} / ${credits}hr / start ${startYear}\n` +
+    const payload = `UT Austin Tuition Plan, ${college} / ${credits}hr / start ${startYear}\n` +
       rows.map(r => `Year ${r.year}: out-of-state ${fmt(r.outYr)}, your plan ${fmt(r.planYr)}, saved ${fmt(r.saved)}`).join('\n') +
       `\nTotal saved: ${fmt(saved)}.`;
     const ph = document.getElementById('scenarioPayload');
@@ -412,7 +412,7 @@
     {"@type":"Question","name":"Why is the McCombs / Engineering / CS number higher?","acceptedAnswer":{"@type":"Answer","text":"Those colleges apply a per-semester differential or designated tuition on top of the base figure. The differential is the same regardless of residency status."}},
     {"@type":"Question","name":"What if my student is in a five-year program?","acceptedAnswer":{"@type":"Answer","text":"Set Years to graduation to 5. The savings scale accordingly."}},
     {"@type":"Question","name":"What if my student studies abroad for a semester?","acceptedAnswer":{"@type":"Answer","text":"UT generally charges UT's residency-based tuition during UT-administered programs. Treat the calculator output as an upper bound for third-party programs."}},
-    {"@type":"Question","name":"Should I pay for residency consulting on top of the property pathway?","acceptedAnswer":{"@type":"Answer","text":"For straightforward Rule #3 cases with clean facts, no. For complicated cases — divorce, prior denial, military, immigration — a Texas attorney or specialized residency consultant can be worth the fee."}},
+    {"@type":"Question","name":"Should I pay for residency consulting on top of the property pathway?","acceptedAnswer":{"@type":"Answer","text":"For straightforward Rule #3 cases with clean facts, no. For complicated cases, divorce, prior denial, military, immigration, a Texas attorney or specialized residency consultant can be worth the fee."}},
     {"@type":"Question","name":"What if tuition increases more than 4% next year?","acceptedAnswer":{"@type":"Answer","text":"Adjust the input. Higher increases make the pathway more valuable, not less."}}
   ]
 }

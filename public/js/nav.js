@@ -1,4 +1,4 @@
-// instateutaustin.com — top navigation
+// instateutaustin.com, top navigation
 // Injected as the first element in <body> on every page.
 
 (function () {

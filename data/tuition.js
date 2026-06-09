@@ -1,4 +1,4 @@
-// instateutaustin.com — UT Austin tuition figures (single source of truth)
+// instateutaustin.com, UT Austin tuition figures (single source of truth)
 //
 // Verified base figures for the 2025-26 / 2026-27 academic years.
 // In-state tuition is frozen by the Texas Legislature through 2026-27.

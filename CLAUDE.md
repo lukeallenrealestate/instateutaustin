@@ -1,8 +1,8 @@
-# instateutaustin.com — Claude Instructions
+# instateutaustin.com, Claude Instructions
 
 Read this file before building or modifying any page.
 
-This is an **independent educational guide** — NOT a realtor site. No visible Luke Allen branding except `/about` (editorial disclosure) and a recommended-realtor block at the bottom of `/condos-near-ut`. Contact form submissions are proxied through this server's `/api/contact` to `austintxhomes.co/api/contact` so leads flow to Luke@austinmdg.com.
+This is an **independent educational guide**, NOT a realtor site. No visible Luke Allen branding except `/about` (editorial disclosure) and a recommended-realtor block at the bottom of `/condos-near-ut`. Contact form submissions are proxied through this server's `/api/contact` to `austintxhomes.co/api/contact` so leads flow to Luke@austinmdg.com.
 
 ---
 
@@ -75,8 +75,8 @@ Every content page needs ≥4–6 contextual links to other pages on this site, 
 ```
 
 ### Typography
-- Headings: **Fraunces** (modern editorial serif) — Google Fonts
-- Body: **Inter** — Google Fonts
+- Headings: **Fraunces** (modern editorial serif), Google Fonts
+- Body: **Inter**, Google Fonts
 - Numbers/mono in calculator: **JetBrains Mono**
 
 ### Components
@@ -84,7 +84,7 @@ Every content page needs ≥4–6 contextual links to other pages on this site, 
 - Footer: `<script src="/js/footer.js"></script>` at end of body
 - Contact form handler: `<script src="/js/contact-form.js"></script>` on pages with forms
 - First section after nav: `margin-top: 64px` to clear fixed nav
-- Hero: dark navy background with subtle gold gradient — NOT a video
+- Hero: dark navy background with subtle gold gradient, NOT a video
 - Section alternation: `--bg` and `--cream` to break up long pages
 
 ---
@@ -100,7 +100,7 @@ Every content page needs ≥4–6 contextual links to other pages on this site, 
 
 ## Voice & Tone
 
-Third-person editorial. Authoritative but plain. Cite statutes by code. Lead with the regulatory framework, not the dollar savings. Avoid sales-y realtor language ("I've helped 200+ families", "let me handle the details") — that voice belongs on austintxhomes.co.
+Third-person editorial. Authoritative but plain. Cite statutes by code. Lead with the regulatory framework, not the dollar savings. Avoid sales-y realtor language ("I've helped 200+ families", "let me handle the details"), that voice belongs on austintxhomes.co.
 
 ---
 
@@ -112,4 +112,4 @@ All `<form data-lead>` elements POST to `/api/contact` on this server. The serve
 
 ## Owner Info (for proxied contact form destination)
 - Lead destination: Luke@austinmdg.com (via austintxhomes.co/api/contact)
-- TREC #: 788149 (Luke Allen) — mentioned only on /about and /condos-near-ut recommendation block
+- TREC #: 788149 (Luke Allen), mentioned only on /about and /condos-near-ut recommendation block

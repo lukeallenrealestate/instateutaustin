@@ -1,4 +1,4 @@
-// instateutaustin.com — static site server
+// instateutaustin.com, static site server
 // Mirrors the austintxhomes.co pattern: one route per page, all HTML hand-written in /public/site,
 // nav + footer injected via /public/js scripts, contact form proxied to austintxhomes.co.
 
@@ -15,7 +15,7 @@ const _server = http.createServer((req, res) => {
   res.end('<!DOCTYPE html><html><head><meta http-equiv="refresh" content="3"><style>body{font-family:Inter,sans-serif;text-align:center;padding:80px;color:#11161e}h2{color:#c79a4d}</style></head><body><h2>Loading instateutaustin.com…</h2><p>This page refreshes automatically.</p></body></html>');
 });
 _server.listen(PORT, () => {
-  console.log(`[server] Port ${PORT} open — loading application...`);
+  console.log(`[server] Port ${PORT} open, loading application...`);
 });
 
 const express = require('express');
@@ -96,4 +96,4 @@ app.use((_req, res) => {
 });
 
 _expressApp = app;
-console.log('[server] Express ready — routes live');
+console.log('[server] Express ready, routes live');

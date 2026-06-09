@@ -6,7 +6,7 @@ Independent educational guide to UT Austin in-state tuition and Texas residency 
 
 A 13-page authority site covering the Texas residency pathway for out-of-state UT Austin families: §54.052, THECB rules, the 12-month domicile clock, Rule #3 vs. Rule #4 property pathways, document checklist, tuition calculator, and 32-question FAQ. Roughly 38,000 words of original content.
 
-This site is intentionally separate from austintxhomes.co — neutral editorial voice, independent brand, no visible realtor framing. Lead capture forms proxy through this server's `/api/contact` to `https://austintxhomes.co/api/contact` so qualified inquiries flow to Luke Allen (TREC #788149).
+This site is intentionally separate from austintxhomes.co, neutral editorial voice, independent brand, no visible realtor framing. Lead capture forms proxy through this server's `/api/contact` to `https://austintxhomes.co/api/contact` so qualified inquiries flow to Luke Allen (TREC #788149).
 
 ## Local development
 
@@ -35,7 +35,7 @@ PORT=3003 node server.js
 
 ## Deployment
 
-Designed for Replit (mirrors the austintxhomes.co Replit setup). The server opens its port immediately, then loads the Express app — Replit kills processes that don't bind a port within 60 seconds.
+Designed for Replit (mirrors the austintxhomes.co Replit setup). The server opens its port immediately, then loads the Express app, Replit kills processes that don't bind a port within 60 seconds.
 
 Run on Replit with `node server.js`. Set `PORT` if needed; defaults to 3003.
 

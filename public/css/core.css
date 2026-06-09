@@ -1,4 +1,4 @@
-/* instateutaustin.com — core styles
+/* instateutaustin.com, core styles
  * Shared base only. Per-page <style> blocks handle component layout.
  */
 
@@ -62,7 +62,7 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, mon
 .wrap { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
 .narrow { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
-/* Callout boxes — used on every content page */
+/* Callout boxes, used on every content page */
 .callout {
   border-left: 3px solid var(--gold);
   background: var(--paper);
