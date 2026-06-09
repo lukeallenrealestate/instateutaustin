@@ -150,7 +150,7 @@
           <div class="big-number">
             <div class="label">Total Savings (Out-of-State vs. Modeled)</div>
             <div class="num" id="totalSavings">$99,660</div>
-            <div class="sub" id="savingsSub">Saved over 4 years by switching to in-state status in year 2.</div>
+            <div class="sub" id="savingsSub">Saved over 4 years by switching to in-state status in year 2. Base undergraduate, 15 credit hours. Source: <a href="https://onestop.utexas.edu/managing-costs/cost-of-attendance/" rel="nofollow noopener" target="_blank">UT One Stop</a>.</div>
           </div>
 
           <table class="ledger" id="ledger">
@@ -206,7 +206,7 @@
       <li>Personal expenses, transportation, insurance (highly individual)</li>
       <li>One-time fees: orientation, transcripts, lab breakage</li>
     </ul>
-    <p>The residency classification only affects the statutory tuition portion. That is why the "savings" number from switching status — about $27,900 a year in 2025–26 — is the relevant figure even though the total cost of attendance is much higher. You are saving on the statutory-tuition line; the rest of the bill is the same either way.</p>
+    <p>The residency classification only affects the statutory tuition portion. That is why the "savings" number from switching status, about $33,220 a year in the 2025-26 base undergraduate program ($44,908 non-resident minus $11,688 resident), is the relevant figure even though the total cost of attendance is much higher. You are saving on the statutory-tuition line; the rest of the bill is the same either way. Source: <a href="https://onestop.utexas.edu/managing-costs/cost-of-attendance/" rel="nofollow noopener" target="_blank">UT One Stop</a>. In-state tuition is frozen by the Texas Legislature through 2026-27; out-of-state continues to rise (projected ~$47,144 for 2026-27).</p>
   </div>
 </section>
 
@@ -237,7 +237,7 @@
 
     <details class="faq">
       <summary>Are these the official tuition numbers?</summary>
-      <div class="a">They are based on the 2025–26 published rates from UT Austin's Office of Student Financial Services. UT publishes a tuition matrix annually for each college and credit load. We picked the most representative number for each track. Your actual tuition bill may vary by a few hundred dollars depending on the precise courses you take.</div>
+      <div class="a">They are based on the 2025-26 published rates from UT Austin's Office of Student Financial Services, verified against the <a href="https://onestop.utexas.edu/managing-costs/cost-of-attendance/" rel="nofollow noopener" target="_blank">UT One Stop</a> Cost of Attendance page. Base undergraduate in-state is $11,688/year (frozen by the Texas Legislature through 2026-27); out-of-state is $44,908/year (projected $47,144 for 2026-27). UT publishes a tuition matrix annually for each college and credit load. Your actual tuition bill may vary by a few hundred dollars depending on the precise courses you take.</div>
     </details>
 
     <details class="faq">
@@ -285,16 +285,20 @@
 <script>
 (function () {
   // 2025-26 published "tuition and required fees" per year at 15 hours, by college.
-  // Resident vs non-resident. Approximate; refresh on UT's annual tuition update.
+  // Resident vs non-resident. Base figures verified against UT One Stop.
+  // In-state tuition frozen by Texas Legislature through 2026-27.
+  // Source: https://onestop.utexas.edu/managing-costs/cost-of-attendance/
+  // College-specific differentials approximate; verify before relying.
+  // Single source of truth for these figures: /data/tuition.js (mirrored here for the static page).
   const TUITION = {
-    base:        { in: 13600, out: 41500 },
-    natural:     { in: 13950, out: 42100 },
-    engineering: { in: 16400, out: 48200 },
-    cs:          { in: 17200, out: 50100 },
-    business:    { in: 16100, out: 47600 },
-    comm:        { in: 14250, out: 42500 },
-    education:   { in: 13600, out: 41500 },
-    finearts:    { in: 13900, out: 41900 }
+    base:        { in: 11688, out: 44908 },
+    natural:     { in: 12100, out: 45500 },
+    engineering: { in: 14500, out: 51800 },
+    cs:          { in: 15300, out: 53500 },
+    business:    { in: 14200, out: 51200 },
+    comm:        { in: 12350, out: 45900 },
+    education:   { in: 11688, out: 44908 },
+    finearts:    { in: 11950, out: 45300 }
   };
 
   // Credit-load multiplier vs the 15-hour baseline.
@@ -404,7 +408,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"Are these the official tuition numbers?","acceptedAnswer":{"@type":"Answer","text":"Based on UT Austin's 2025–26 published rates. UT publishes a tuition matrix annually for each college and credit load."}},
+    {"@type":"Question","name":"Are these the official tuition numbers?","acceptedAnswer":{"@type":"Answer","text":"Based on UT Austin's 2025-26 published rates verified against UT One Stop: base undergraduate in-state $11,688/year (frozen through 2026-27), out-of-state $44,908/year (projected $47,144 for 2026-27)."}},
     {"@type":"Question","name":"Why is the McCombs / Engineering / CS number higher?","acceptedAnswer":{"@type":"Answer","text":"Those colleges apply a per-semester differential or designated tuition on top of the base figure. The differential is the same regardless of residency status."}},
     {"@type":"Question","name":"What if my student is in a five-year program?","acceptedAnswer":{"@type":"Answer","text":"Set Years to graduation to 5. The savings scale accordingly."}},
     {"@type":"Question","name":"What if my student studies abroad for a semester?","acceptedAnswer":{"@type":"Answer","text":"UT generally charges UT's residency-based tuition during UT-administered programs. Treat the calculator output as an upper bound for third-party programs."}},
